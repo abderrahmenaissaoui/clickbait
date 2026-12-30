@@ -38,14 +38,14 @@ Developed by four students at the **Faculty of Sciences of Tunis (FST)** as an a
 ## Video demo
 
 <p align="center">
-  <a href="docs/demo/clickbait-demo.mp4">
+  <a href="https://github.com/abderrahmenaissaoui/clickbait/raw/refs/heads/main/docs/demo/clickbait-demo.mp4">
     <img src="docs/demo/preview.jpg" alt="Watch the ClickBait demo: what happens after a phishing click?" width="680">
   </a>
 </p>
 
 <p align="center">
-  <strong><a href="docs/demo/clickbait-demo.mp4">▶ Watch the 2-minute demo</a></strong> ·
-  <a href="https://github.com/abderrahmenaissaoui/clickbait/raw/refs/heads/main/docs/demo/clickbait-demo.mp4">Download MP4</a>
+  <strong><a href="https://github.com/abderrahmenaissaoui/clickbait/raw/refs/heads/main/docs/demo/clickbait-demo.mp4">▶ Watch / download the 2-minute demo (MP4)</a></strong> ·
+  <a href="docs/demo/clickbait-demo.mp4">View file</a>
 </p>
 
 The walkthrough follows a controlled simulation from campaign creation and Mailpit delivery through educational feedback, analytics, employee training, quiz results, risk scoring, PDF reporting and audit logging.
