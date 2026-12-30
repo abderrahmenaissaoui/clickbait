@@ -11,6 +11,7 @@
 </p>
 
 <p align="center">
+  <a href="#video-demo">Video demo</a> ·
   <a href="#features">Features</a> ·
   <a href="#architecture">Architecture</a> ·
   <a href="#getting-started">Getting started</a> ·
@@ -33,6 +34,23 @@ Developed by four students at the **Faculty of Sciences of Tunis (FST)** as an a
 | 3 role-based workspaces | 4 team members |
 
 > **Educational use only:** ClickBait is a local academic prototype intended for authorized, consent-based simulations in a controlled environment. Its demonstration uses Mailpit instead of delivering messages to external mailboxes.
+
+## Video demo
+
+<p align="center">
+  <a href="docs/demo/clickbait-demo.mp4">
+    <img src="docs/demo/preview.jpg" alt="Watch the ClickBait demo: what happens after a phishing click?" width="680">
+  </a>
+</p>
+
+<p align="center">
+  <strong><a href="docs/demo/clickbait-demo.mp4">▶ Watch the 2-minute demo</a></strong> ·
+  <a href="https://github.com/abderrahmenaissaoui/clickbait/raw/refs/heads/main/docs/demo/clickbait-demo.mp4">Download MP4</a>
+</p>
+
+The walkthrough follows a controlled simulation from campaign creation and Mailpit delivery through educational feedback, analytics, employee training, quiz results, risk scoring, PDF reporting and audit logging.
+
+<sub>1:59 · Silent screen recording with English captions · French application interface</sub>
 
 ## Product preview
 
@@ -220,7 +238,7 @@ clickbait/
 │   │   ├── migrations/      # Database migration history
 │   │   └── seed.js          # Local demonstration data
 │   └── test/                # Backend tests
-├── docs/screenshots/       # Product preview images
+├── docs/                   # Product screenshots and video demo
 ├── docker-compose.yml
 └── .env.example
 ```
