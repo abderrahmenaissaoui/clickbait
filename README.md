@@ -1,96 +1,261 @@
-# ClickBait
+<p align="center">
+  <img src="frontend/public/clickbait-logo2.png" alt="ClickBait logo" width="320">
+</p>
 
-ClickBait est une plateforme universitaire de simulation de phishing et de sensibilisation. Elle est conçue pour un environnement de test fermé, avec des employés consentants : simuler, mesurer, former.
+<h1 align="center">ClickBait</h1>
 
-## Technologies
+<p align="center"><strong>Simulate. Measure. Educate.</strong></p>
 
-- Frontend : Angular 22
-- API : Express 5 avec Node.js 22
-- Base de données : PostgreSQL 16 avec Prisma
-- Boîte mail de test : Mailpit
-- Exécution locale : Docker Compose
+<p align="center">
+  A full-stack cybersecurity awareness platform for authorized phishing simulations, employee training, and actionable campaign analytics.
+</p>
 
-## Prérequis
+<p align="center">
+  <a href="#features">Features</a> ·
+  <a href="#architecture">Architecture</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#team">Team</a>
+</p>
 
-Installez Docker Desktop et démarrez-le avant toute commande. Git est recommandé pour récupérer le projet. Les ports locaux `4200`, `3000`, `5432`, `8025` et `1025` doivent être disponibles.
+---
 
-Ne partagez jamais le fichier `.env` et ne le committez jamais. Il contient notamment le secret JWT et les paramètres de la base.
+## Overview
 
-## Premier démarrage
+Security awareness is not just about identifying mistakes — it is about helping people learn from them.
 
-Dans le dossier du projet, créez votre fichier de configuration puis démarrez tous les services :
+**ClickBait** closes the feedback loop between controlled phishing simulations and practical cybersecurity education. Managers can organize campaigns, measure the results and identify training priorities, while employees receive explanations of warning signs, complete awareness courses and track their own progress.
 
-```powershell
-Copy-Item .env.example .env
-# Ouvrez ensuite .env et remplacez JWT_SECRET par une longue valeur aléatoire.
+Developed by four students at the **Faculty of Sciences of Tunis (FST)** as an academic software engineering project.
+
+| Delivery scope (final project report) | |
+| :--- | :--- |
+| 50 of 52 planned user stories delivered | 6 weeks of development |
+| 3 role-based workspaces | 4 team members |
+
+> **Educational use only:** ClickBait is a local academic prototype intended for authorized, consent-based simulations in a controlled environment. Its demonstration uses Mailpit instead of delivering messages to external mailboxes.
+
+## Product preview
+
+| Manager — campaign analytics | Employee — awareness dashboard |
+| --- | --- |
+| ![Campaign results showing delivery and engagement metrics](docs/screenshots/campaign-results.jpg) | ![Employee dashboard with risk score and course progress](docs/screenshots/employee-dashboard.jpg) |
+
+<sub>Actual application screenshots with demonstration data. The application interface is in French; this README is in English.</sub>
+
+<details>
+<summary>Administrator — activity and audit log</summary>
+
+![Administrator activity journal with test accounts and recorded events](docs/screenshots/audit-log.jpg)
+
+</details>
+
+## Features
+
+### Manager workspace
+
+- Manage employees, managers, departments and department assignments.
+- Create campaigns using predefined awareness scenarios; manage, schedule, launch and complete campaigns.
+- Review delivery status, simulated email opens and clicks, department-level training priorities and campaign trends.
+- Monitor course completion across the organization and export PDF campaign reports.
+
+### Employee workspace
+
+- Receive educational feedback after interacting with a simulated email.
+- Access three awareness courses, follow section-by-section progress and complete quizzes with answer feedback.
+- Review personal simulation and quiz history.
+- View a personal risk indicator combining simulation engagement and quiz performance; unavailable inputs are excluded from the calculation.
+
+### Administrator workspace
+
+- Manage companies and their status in a multi-company environment.
+- View platform-level statistics and activity.
+- Inspect audit records for authentication and administrative or campaign operations.
+
+### The awareness loop
+
+```mermaid
+flowchart LR
+    A["Controlled simulation"] --> B["Educational feedback"]
+    B --> C["Courses and quizzes"]
+    C --> D["Progress and analytics"]
+    D --> A
+```
+
+## Architecture
+
+ClickBait follows a client–server architecture with a modular REST API and a relational database. Docker Compose provides the local development environment.
+
+```mermaid
+flowchart LR
+    U["Admin · Manager · Employee"] --> F["Angular frontend"]
+    F -->|"REST / JWT"| A["Node.js · Express API"]
+    A --> P["Prisma ORM"]
+    P --> D[("PostgreSQL")]
+    A --> M["Nodemailer · Mailpit"]
+    A --> R["PDFKit reports"]
+```
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | Angular 22, TypeScript, RxJS |
+| Backend | Node.js 22, Express 5 |
+| Data | PostgreSQL 16, Prisma 6 |
+| Authentication | JWT, bcrypt |
+| Local email testing | Nodemailer, Mailpit |
+| Report generation | PDFKit |
+| Environment | Docker Compose |
+| Tests | Node.js test runner, Angular / Vitest |
+
+### Security design
+
+- Role-based access control in both the Angular application and Express API.
+- JWT authentication, bcrypt password hashing, and password-change flows.
+- Company-scoped data access and validation.
+- Audit logging for important actions.
+- Simulated interaction tracking and an awareness page rather than collection of a recipient's real credentials.
+
+These are implemented design measures, not a claim of a completed security audit. Use only a trusted, isolated local environment; do not expose the development services to the public internet, reuse demo passwords, or target people without explicit authorization.
+
+## Getting started
+
+### Prerequisites
+
+- Git
+- Docker Desktop or Docker Engine with Docker Compose
+- Available local ports: `4200`, `3000`, `5432`, `8025`, `1025`
+
+### 1. Clone and configure
+
+```bash
+git clone https://github.com/abderrahmenaissaoui/clickbait.git
+cd clickbait
+```
+
+Create a local environment file:
+
+```bash
+cp .env.example .env
+```
+
+On Windows PowerShell, use `Copy-Item .env.example .env` instead.
+
+Edit `.env` and replace `JWT_SECRET` with a long random secret. Set appropriate local database credentials, and **never commit this file**.
+
+### 2. Start the local services
+
+```bash
 docker compose up -V --build
 ```
 
-Au premier lancement, Docker crée PostgreSQL, applique les migrations Prisma, génère le client Prisma et démarre Angular, l’API et Mailpit. Laissez cette fenêtre ouverte pendant le développement.
+Docker starts PostgreSQL, applies the Prisma migrations, generates the Prisma client and starts the API, frontend and Mailpit. Leave this terminal open and wait until the API is healthy.
 
-Dans une seconde fenêtre PowerShell, ajoutez les données de démonstration :
+### 3. Seed the demonstration data
 
-```powershell
+Open a second terminal in the project directory:
+
+```bash
 docker compose run --rm -e SEED_DEMO=true backend npx prisma db seed
 ```
 
-Cette commande est idempotente : vous pouvez la relancer pour mettre à jour les modèles d’email et retrouver les données de démo, sans supprimer la base.
+The seed creates example organizations, users, course content and awareness scenarios. It can be rerun without resetting the database.
 
-## Adresses locales et comptes de démonstration
+### 4. Open the application
 
-| Service | Adresse |
-|---|---|
-| Application Angular | http://localhost:4200 |
-| API, contrôle de santé | http://localhost:3000/api/health |
-| Boîte de réception Mailpit | http://localhost:8025 |
+| Service | Local address |
+| --- | --- |
+| ClickBait application | [http://localhost:4200](http://localhost:4200) |
+| API health check | [http://localhost:3000/api/health](http://localhost:3000/api/health) |
+| Mailpit test inbox | [http://localhost:8025](http://localhost:8025) |
 
-| Rôle | Email | Mot de passe |
-|---|---|---|
-| Administrateur | `admin@clickbait.tn` | `Admin123` |
-| Manager de démo | `manager@acme.tn` | `Manager123` |
-| Employé de démo | `karim@acme.tn` | `Employe123` |
+For a fresh, seeded local demonstration only:
 
-Les comptes Manager et Employé sont créés uniquement avec `SEED_DEMO=true`.
+| Role | Demo account | Demo password |
+| --- | --- | --- |
+| Administrator | `admin@clickbait.tn` | `Admin123` |
+| Manager | `manager@acme.tn` | `Manager123` |
+| Employee | `karim@acme.tn` | `Employe123` |
 
-## Parcours de démonstration V1
+The manager and employee demo accounts require `SEED_DEMO=true`. These intentionally public seed passwords must never be used outside the local demo.
 
-1. Connectez-vous en Administrateur et créez une entreprise ainsi qu’un manager.
-2. Connectez-vous en Manager, créez des départements et des employés.
-3. Ouvrez **Modèles**, choisissez un scénario puis créez une campagne en brouillon.
-4. Depuis **Campagnes**, lancez la campagne et ouvrez Mailpit pour consulter les emails simulés.
-5. Cliquez sur le lien unique reçu : la page de sensibilisation explique les indices du phishing.
-6. Connectez-vous ensuite avec un compte Employé pour consulter les formations et passer les quiz.
-7. Le Manager consulte les résultats de la campagne.
+### 5. Explore the complete workflow
 
-## Commandes utiles
+1. Sign in as Administrator to explore company management and the audit journal.
+2. Sign in as Manager to explore campaign creation, organization management and reporting.
+3. Use the seeded, isolated Mailpit inbox to inspect a simulated message and the associated awareness feedback.
+4. Sign in as Employee to explore training, quizzes and personal progress.
+5. Return to the Manager workspace to review campaign analytics and generate a PDF report.
 
-| Situation | Commande |
-|---|---|
-| Démarrage courant | `docker compose up -V` |
-| Changement de Docker ou `package.json` | `docker compose up -V --build` |
-| Redémarrer seulement l’API | `docker compose restart backend` |
-| Ajouter/mettre à jour les données de démo | `docker compose run --rm -e SEED_DEMO=true backend npx prisma db seed` |
-| Créer une migration après changement du schéma Prisma | `docker compose exec backend npx prisma migrate dev --name description_du_changement` |
-| Explorer la base avec Prisma Studio | `docker compose exec backend npx prisma studio` |
-| Voir les erreurs de l’API | `docker compose logs backend` |
+### Development commands
 
-Ne lancez jamais `docker compose down -v` : l’option `-v` efface le volume PostgreSQL et donc les données.
+| Task | Command |
+| --- | --- |
+| Start existing services | `docker compose up -V` |
+| Rebuild services | `docker compose up -V --build` |
+| API logs | `docker compose logs -f backend` |
+| Restart the API | `docker compose restart backend` |
+| Apply a new development migration | `docker compose exec backend npx prisma migrate dev --name description` |
+| Open Prisma Studio | `docker compose exec backend npx prisma studio` |
+| Stop services | `docker compose down` |
 
-## Organisation du projet
+**Warning:** adding `-v` to `docker compose down` removes the PostgreSQL data volume.
+
+## Repository structure
 
 ```text
-frontend/                 Application Angular
-  src/app/features/       Pages par rôle et fonctionnalité
-  src/app/core/           Authentification, gardes et intercepteur HTTP
-backend/                  API Express
-  src/routes/             Points d’entrée HTTP
-  src/modules/            Contrôleurs et services métier
-  prisma/schema.prisma    Modèles de données
-  prisma/seed.js          Données de démonstration
+clickbait/
+├── frontend/
+│   ├── public/              # Application assets
+│   └── src/app/
+│       ├── core/            # Authentication, guards and interceptors
+│       ├── features/        # Role-based pages and application features
+│       └── shared/          # Shared layouts and components
+├── backend/
+│   ├── src/
+│   │   ├── routes/          # REST endpoints
+│   │   ├── modules/         # Controllers and business services
+│   │   ├── middleware/      # Authentication, authorization and errors
+│   │   └── utils/           # Shared backend utilities
+│   ├── prisma/
+│   │   ├── schema.prisma    # Relational data model
+│   │   ├── migrations/      # Database migration history
+│   │   └── seed.js          # Local demonstration data
+│   └── test/                # Backend tests
+├── docs/screenshots/       # Product preview images
+├── docker-compose.yml
+└── .env.example
 ```
 
-Toutes les routes métier utilisent l’API via Angular `HttpClient`. L’intercepteur ajoute automatiquement le jeton de connexion. Les routes Manager sont protégées par le rôle `MANAGER`, celles des employés par `EMPLOYE`.
+## Project status and testing
 
-## Travail en équipe
+The delivered academic version covers the core awareness loop for all three roles. The final project report records 50 of 52 user stories completed; alerting and suspicious-action detection were left outside the delivered scope.
 
-Avant de commencer une story : `git pull`, puis créez une branche dédiée, par exemple `us23-liste-campagnes`. Vérifiez toujours les fichiers avec `git status` avant un commit. N’utilisez pas `git add .` si des fichiers inattendus apparaissent ; ne commitez jamais `.env`, `node_modules`, `dist` ou `.angular`.
+To run the existing automated tests while the services are running:
+
+```bash
+docker compose exec backend npm test
+docker compose exec frontend npm test
+```
+
+The final report identifies outstanding test maintenance and the absence of comprehensive integration/end-to-end tests. PDF reporting includes campaign and quiz indicators; training completion is available in the dedicated manager view but is not included in the current exported PDF.
+
+ClickBait is a learning project, not a production-hardened security product.
+
+## Team
+
+Developed collaboratively at the Faculty of Sciences of Tunis, under the supervision of **Faouzi Moussa**. Contributions below reflect the team's final project report.
+
+| Developer | Main contributions |
+| --- | --- |
+| [Abderrahmen Aissaoui](https://github.com/abderrahmenaissaoui) | End-to-end campaign workflow, scenarios, scheduling, simulation feedback and tracking, campaign trends, PDF export, responsive campaign UI |
+| [Anas Eleuch](https://github.com/ELEUCHANAS) | JWT authentication, role middleware, Angular guards and interceptor, administration and audit logging |
+| [Jasser Salhi](https://github.com/salhijasser2019-ship-it) | Docker environment, employee workspace, training content, quizzes, completion and risk indicators |
+| [Mohamed Selim Talbi](https://github.com/selimtalbi) | Prisma schema and initial migrations, company organization, employee and department management, pull-request integration |
+
+**Original collaborative repository:** [selimtalbi/clickbait](https://github.com/selimtalbi/clickbait)
+
+This repository preserves the original project history and authorship. All four contributors deserve credit for the delivered application.
+
+---
+
+<p align="center"><strong>Build awareness, not blame.</strong></p>
+
